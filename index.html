@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Rain</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.25), transparent 60%);
+      backdrop-filter: blur(6px);
+    }
+
+    .container {
+      z-index: 2;
+      text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    }
+
+    h1 {
+      font-size: 3.5em;
+      margin: 0;
+      min-height: 1.5em;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-top: 10px;
+      min-height: 1.5em;
+    }
+
+    .heart-btn {
+      margin-top: 30px;
+      font-size: 2.5em;
+      cursor: pointer;
+      animation: pulse 1.6s infinite;
+    }
+
+    .hint {
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+
+    .secret {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 182, 193, 0.97);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      font-size: 1.6em;
+      line-height: 1.7;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      z-index: 5;
+    }
+
+    .secret.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      opacity: 0.5;
+      animation: rise linear infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.6; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik (diputar saat klik hati) -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_4f3b07d7f0.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1 id="line1"></h1>
+    <h2 id="line2"></h2>
+
+    <div class="heart-btn" onclick="openLove()">💗</div>
+    <div class="hint">tap the heart</div>
+  </div>
+
+  <div class="secret" id="secret">
+    hai imut 🌸<br>
+    selamat main di bintaronyaa ✨<br><br>
+    aku sayang kamu 💗<br>
+    dadahh have funn yaa sayang
+  </div>
+
+  <script>
+    const text1 = "I love you";
+    const text2 = "Rain";
+    let i = 0, j = 0;
+
+    function typeLine1() {
+      if (i < text1.length) {
+        line1.innerHTML += text1.charAt(i++);
+        setTimeout(typeLine1, 180);
+      } else {
+        setTimeout(typeLine2, 700);
+      }
+    }
+
+    function typeLine2() {
+      if (j < text2.length) {
+        line2.innerHTML += text2.charAt(j++);
+        setTimeout(typeLine2, 220);
+      }
+    }
+
+    typeLine1();
+
+    function openLove() {
+      document.getElementById("secret").classList.add("show");
+      document.getElementById("bgMusic").play();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 14 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
